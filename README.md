@@ -3,6 +3,8 @@
 A small help website for common IT problems: Wi-Fi, DNS, VPN, IPsec, IP addresses and phishing.
 Read a guide, or describe the problem in the chat. The assistant is told to look up the guides before it answers.
 
+**[Open the live site](https://jallah-it-help-desk.onrender.com)**. It runs on free hosting, so the first visit can take about a minute.
+
 I built it to try [AI Connect](https://github.com/tensorpass/aiconnect), the open source SDK by TensorPass.
 
 ## How it works
