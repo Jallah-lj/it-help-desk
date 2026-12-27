@@ -1,4 +1,5 @@
 import json
+import re
 
 import pytest
 from fastapi.testclient import TestClient
@@ -54,6 +55,12 @@ def test_every_guide_has_a_page_and_a_link(client):
     for guide in GUIDES.values():
         assert f'href="/guides/{guide.id}"' in home
         assert client.get(f"/guides/{guide.id}").status_code == 200
+
+
+def test_the_chat_script_comes_from_this_site(client):
+    script = re.search(r'<script src="([^"]+)"', client.get("/").text).group(1)
+    assert script.startswith("/static/")
+    assert client.get(script).status_code == 200
 
 
 def test_unknown_guide_page_is_404(client):

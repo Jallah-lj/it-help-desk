@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>$title</title>
-    <link rel="stylesheet" href="/static/style.css?v=2" />
-    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js" $site_key defer></script>
+    <link rel="stylesheet" href="/static/style.css?v=3" />
+    <script src="/static/vendor/aiconnect-elements-0.1.27.js" $site_key defer></script>
   </head>
-  <body>
+  <body class="$page">
     <header><a class="home" href="/">IT Help Desk</a><a class="ask" href="#chat">Ask the chat</a></header>
     <div class="layout">
       <main>$content</main>
@@ -16,9 +16,18 @@
         <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Describe your problem" credit
           system="You are a patient IT support assistant for people who are not technical. Always call search_guides with a few English words, then get_guide on the best match, before you answer. Use only steps from the guides. Give at most three steps at a time, in short sentences, then ask what happened. Link the guide you used. If no guide fits, say so and tell the person to contact their IT team. Never ask for a password, private key or login code. Answer in the visitor's language."
           suggestions='["My VPN connects but websites don&#39;t open", "My IP address starts with 169.254", "I clicked a strange link"]'
-          tool-labels='{"search_guides": "Searching the guides", "get_guide": "Reading a guide"}'></aiconnect-chat>
+          tool-labels='{"search_guides": "Searching the guides", "get_guide": "Reading a guide"}'><p class="chat-status">The chat is loading. This can take a moment on a slow connection.</p></aiconnect-chat>
         <noscript>The chat needs JavaScript. The guides work without it.</noscript>
       </aside>
     </div>
+    <script>
+      // The chat replaces this message when it starts. If it never starts, the visitor learns what to do.
+      setTimeout(function () {
+        if (!(window.customElements && customElements.get('aiconnect-chat'))) {
+          document.querySelector('.chat-status').textContent =
+            'The chat could not start in this browser. Refresh the page, or open it in Chrome or Safari. The guides work without it.';
+        }
+      }, 20000);
+    </script>
   </body>
 </html>

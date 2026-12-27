@@ -82,9 +82,9 @@ app.router.routes.extend(mcp_app.routes)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
 
-def render(title: str, content: str) -> str:
+def render(title: str, content: str, page: str) -> str:
     key = f'data-site-key="{SITE_KEY}"' if SITE_KEY else ""
-    return PAGE.substitute(title=html.escape(title), content=content, site_key=key)
+    return PAGE.substitute(title=html.escape(title), content=content, site_key=key, page=page)
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -98,6 +98,7 @@ def home() -> str:
         "<h1>What isn't working?</h1>"
         '<p class="lead">Pick your problem below, or <a href="#chat">describe it in the chat</a>.</p>'
         f'<ul class="guides">{items}</ul>',
+        "home-page",
     )
 
 
@@ -110,6 +111,7 @@ def guide_page(guide_id: str) -> str:
         guide.title,
         f'<p><a href="/">All guides</a></p><article><h1>{html.escape(guide.title)}</h1>'
         f'<p class="lead">{html.escape(guide.summary)}</p>{MARKDOWN.render(guide.body)}</article>',
+        "guide-page",
     )
 
 
