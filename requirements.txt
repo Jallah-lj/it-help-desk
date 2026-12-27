@@ -1,0 +1,5 @@
+fastapi>=0.169,<1
+uvicorn>=0.58,<1
+mcp>=2.4,<3
+markdown-it-py>=4,<5
+python-dotenv>=1,<2

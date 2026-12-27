@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-aic-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>$title</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js" $site_key defer></script>
+  </head>
+  <body>
+    <header><a href="/">IT Help Desk</a></header>
+    <div class="layout">
+      <main>$content</main>
+      <aside id="chat" aria-label="Help chat">
+        <p class="warning">Never type a password, private key or login code in the chat.</p>
+        <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Describe your problem" credit
+          system="You are a patient IT support assistant for people who are not technical. Always call search_guides with a few English words, then get_guide on the best match, before you answer. Use only steps from the guides. Give at most three steps at a time, in short sentences, then ask what happened. Link the guide you used. If no guide fits, say so and tell the person to contact their IT team. Never ask for a password, private key or login code. Answer in the visitor's language."
+          suggestions='["My VPN connects but websites don&#39;t open", "My IP address starts with 169.254", "I clicked a strange link"]'
+          tool-labels='{"search_guides": "Searching the guides", "get_guide": "Reading a guide"}'></aiconnect-chat>
+        <noscript>The chat needs JavaScript. The guides work without it.</noscript>
+      </aside>
+    </div>
+  </body>
+</html>
