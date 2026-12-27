@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>$title</title>
-    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/style.css?v=2" />
     <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js" $site_key defer></script>
   </head>
   <body>
-    <header><a href="/">IT Help Desk</a></header>
+    <header><a class="home" href="/">IT Help Desk</a><a class="ask" href="#chat">Ask the chat</a></header>
     <div class="layout">
       <main>$content</main>
       <aside id="chat" aria-label="Help chat">
